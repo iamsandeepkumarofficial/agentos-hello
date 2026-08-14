@@ -1,0 +1,22 @@
+schema: agentos.workspace/v1
+name: hello
+
+repos:
+  - name: iamsandeepkumarofficial/agentos-hello
+    clone_to: /workspace/agentos-hello
+
+# No bootstrap: the static server needs nothing installed (python3 is baked
+# into the workspace-base image; index.html is served straight from the repo).
+
+services:
+  - name: web
+    cwd: /workspace/agentos-hello
+    cmd: ["python3", "-m", "http.server", "3000", "--bind", "0.0.0.0"]
+
+preview:
+  default_route: web
+  routes:
+    - name: web
+      path_prefix: "/"
+      port: 3000
+      websocket: false
